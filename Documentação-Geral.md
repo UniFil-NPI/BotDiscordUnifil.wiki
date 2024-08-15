@@ -34,10 +34,10 @@ Para garantir que o projeto seja desenvolvido com as melhores práticas e que se
 A estrutura do projeto é organizada de forma modular, facilitando a manutenção e a escalabilidade. A seguir, um exemplo básico da estrutura de diretórios:
 
 /botdiscordunifil
-├── .env # Arquivo de configuração de variáveis de ambiente
-├── main.py # Arquivo principal com toda a lógica dos comandos
-├── classroom_api.py # Módulo para integração com a API do Google Classroom
-└── __pycache__ # Cache do Python
+- ├── .env # Arquivo de configuração de variáveis de ambiente
+- ├── main.py # Arquivo principal com toda a lógica dos comandos
+- ├── classroom_api.py # Módulo para integração com a API do Google Classroom
+- └── __pycache__ # Cache do Python
 
 ## 4. Paradigmas de Programação
 

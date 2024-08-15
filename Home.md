@@ -19,7 +19,7 @@ from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
-
+```
 As bibliotecas importadas são usadas para autenticação e interação com a API do Google Classroom.
 ```python
 SCOPES = [

@@ -344,6 +344,14 @@ O bot possui uma tarefa que envia uma mensagem diariamente em um horário espec�
 ## Função `main`
 
 ```python
+
+def main():
+    bot.run(TOKEN)
+
+if __name__ == '__main__':
+    main()
+
+```
 A função `main` é o ponto de entrada do script, responsável por iniciar o bot e manter sua operação contínua.
 
 

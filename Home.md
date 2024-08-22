@@ -1,63 +1,125 @@
-# Documentação Geral
+# Documentação do Código - Bot do Discord para Google Classroom
 
-## Índice
+## Estrutura do Código
 
-- [1. Introdução](#1-introdução)
-- [2. Ferramentas Utilizadas](#2-ferramentas-utilizadas)
-- [3. Estrutura do Projeto](#3-estrutura-do-projeto)
-- [4. Paradigmas de Programação](#4-paradigmas-de-programação)
-- [5. Estilo e Convenções de Código](#5-estilo-e-convenções-de-código)
-- [6. Versionamento e Gerenciamento de Dependências](#6-versionamento-e-gerenciamento-de-dependências)
-- [7. Referências](#7-referências)
+Esta página abordará a estrutura e dissertação do código do bot em sí, seus comandos, lógicas internas e organização de cada um dos componentes relacionados as funções fora da API do classroom.
 
 ---
 
-## 1. Introdução
+## Importações
 
-Este documento fornece uma visão geral do ambiente de desenvolvimento, ferramentas, e práticas de codificação adotadas no projeto do bot para Discord. O objetivo é garantir consistência e clareza, facilitando a colaboração e a manutenção do código ao longo do tempo.
+```python
+from typing import List, Tuple, Any, Final
+import discord
+from discord.ext import commands, tasks
+from discord import Embed
+import json     
+import os
+from dotenv import load_dotenv
+from classroom_api import GoogleClassroomManager
+import datetime
+import pytz
+```
 
-## 2. Ferramentas Utilizadas
+### Módulos Externos
 
-Para garantir que o projeto seja desenvolvido com as melhores práticas e que seja fácil de manter, é utilizado as seguintes ferramentas e bibliotecas:
+Os módulos externos incluem bibliotecas do Discord, manipulação de datas e horários, gerenciamento de variáveis de ambiente e manipulação de arquivos JSON. Estes são essenciais para a operação do bot e sua integração com a API do Google Classroom.
 
-- **Python 3.10**: Linguagem de programação principal utilizada no desenvolvimento do bot.
-- **Discord.py**: Biblioteca principal para interação com a API do Discord.
-- **Poetry**: Ferramenta para gerenciamento de dependências e ambientes virtuais, além de gerenciamento de versão do projeto.
-- **dotenv**: Utilizada para carregar variáveis de ambiente a partir de um arquivo `.env`, garantindo que o(s) tokens não sejam expostas no código.
-- **Pytz**: Biblioteca para manipulação de fusos horários, garantindo que datas e horários sejam tratadas corretamente em diferentes regiões.
-- **Google Classroom API Client**: Utilizado para integração com o Google Classroom, permitindo o acesso e a manipulação de dados educacionais.
-- **Requests**: Biblioteca para fazer requisições HTTP, usada principalmente para interagir com APIs externas.
-- **Typing**: Módulo utilizado para indicar os tipos de dados esperados em funções e classes, garantindo maior clareza e segurança no código.
+### Módulos Internos
 
-## 3. Estrutura do Projeto
+O módulo `classroom_api` é responsável por interagir diretamente com a API do Google Classroom, fornecendo métodos para listar cursos e tarefas, além de gerenciar a autenticação. Ele é listado na outra página da wiki, lá - você poderá encontrar todas as funções e funcionalidades de uma forma elaborada.
 
-A estrutura do projeto é organizada de forma modular, facilitando a manutenção e a escalabilidade. A seguir, um exemplo básico da estrutura de diretórios:
+---
 
-/botdiscordunifil
-- ├── .env # Arquivo de configuração de variáveis de ambiente
-- ├── main.py # Arquivo principal com toda a lógica dos comandos
-- ├── classroom_api.py # Módulo para integração com a API do Google Classroom
-- └── __pycache__ # Cache do Python
+## Configuração Inicial
 
-## 4. Paradigmas de Programação
+### Carregamento das Variáveis de Ambiente
 
-O projeto segue o paradigma de **Programação Orientada a Objetos (POO)**, que facilita a modelagem de componentes do sistema em classes e objetos. Isso é especialmente útil para:
+```python
+load_dotenv()
+```
 
-- **Modelagem de Entidades**: Como cursos, tarefas, e usuários, que podem ser representados como objetos.
-- **Organização do Código**: Dividindo funcionalidades em métodos e atributos dentro de classes, tornando o código mais modular.
-- **Interações com APIs**: Utilizando classes para encapsular a lógica de interação com o Google Classroom e outros serviços.
+O código carrega variáveis de ambiente de um arquivo `.env` para configurar o bot, especialmente o token de autenticação do Discord. O token é uma variável sensível, que não será armazenada aqui no repo.
 
-## 5. Versionamento e Gerenciamento de Dependências
-O projeto utiliza o GitHub para versionamento do código, permitindo o controle de versões, colaboração entre desenvolvedores, e histórico de alterações.
+### Configuração de Intents do Discord
 
-Além disso, o Poetry é utilizado como a principal ferramenta para:
+```python
+intents = discord.Intents.default()
+intents.message_content = True
+```
 
-Gerenciamento de Dependências: O arquivo pyproject.toml lista todas as dependências necessárias, como discord.py, dotenv, pytz, e requests.
-Gerenciamento de Versão: O Poetry também gerencia a versão do projeto, facilitando a publicação de versões específicas e o controle de atualizações.
+As intents são configuradas para permitir que o bot leia o conteúdo das mensagens. Elas são usadas mais em específico em cada um dos comandos que precisam de um input.
 
-## 6. Referências
-- Python 3.10 Documentation: https://docs.python.org/3/
-- Discord.py Documentation: https://discordpy.readthedocs.io/en/stable/
-- Poetry Documentation: https://python-poetry.org/docs/
-- Google Classroom API Documentation: https://developers.google.com/classroom
-- dotenv Documentation: https://saurabhdaware.github.io/python-dotenv/
+### Inicialização do Bot
+
+O bot é inicializado usando o token fornecido pela variável de ambiente e configurado para responder a comandos específicos, definidos mais adiante.
+
+```python
+intents = discord.Intents.default()
+intents.message_content = True
+```
+---
+
+## Gerenciamento de Notificações
+
+### Funções de Manipulação de Preferências
+
+O código inclui funções para carregar, salvar e modificar as preferências de notificação dos usuários. Estas funções leem e escrevem em um arquivo JSON que armazena as preferências de cada usuário. Atualmente existe uma única preferência, a de armazenar a notificação do usuário caso ele deseje ser notificado para receber avisos de pendÊncias.
+
+### Definição de Data e Hora de Entrega
+
+Uma função específica é responsável por calcular e ajustar a data e a hora de entrega de tarefas, levando em consideração os fusos horários (UTC e o horário de São Paulo).
+
+---
+
+## Classe Paginator
+
+Esta classe lida com a paginação de listas longas de itens, como cursos e tarefas, para apresentação no Discord. Ela gera embeds paginados, que são mensagens no Discord formatadas de maneira iunterativa para o usuário, permitindo navegação entre as páginas usando botões.
+
+---
+
+## Formatação de Dados
+
+### Formatação de Cursos e Tarefas
+
+Duas funções são utilizadas para formatar as informações de cursos e tarefas para exibição no Discord, garantindo que os dados sejam apresentados de forma clara e organizada.
+
+---
+
+## Eventos e Comandos do Bot
+
+### Evento `on_ready`
+
+Este evento é disparado quando o bot está pronto e sincronizado com o Discord. Ele também inicia uma tarefa que envia mensagens diárias em um horário específico. Sua função é mais de debugging.
+
+### Comando `/materias`
+
+Este comando permite que os usuários listem as matérias disponíveis no Google Classroom. O bot responde com uma lista paginada de cursos.
+
+### Comando `/tarefas`
+
+Permite que os usuários vejam as tarefas de uma matéria específica. As tarefas são filtradas para exibir apenas aquelas que ainda não venceram.
+
+### Comando `/calendario`
+
+Este comando lista todas as tarefas futuras de todas as matérias, ordenadas pela data de entrega, permitindo ao usuário visualizar seu calendário de atividades.
+
+### Comando `/notificar`
+
+Este comando alterna as preferências de notificação do usuário. Quando ativado, o bot enviará notificações automáticas sobre tarefas pendentes.
+
+---
+
+## Tarefas Repetitivas
+
+### Envio de Mensagens Diárias
+
+O bot possui uma tarefa que envia uma mensagem diariamente em um horário específico. Esta tarefa é útil para lembrar os usuários de verificar suas tarefas e pendências.
+
+---
+
+## Função `main`
+
+A função `main` é o ponto de entrada do script, responsável por iniciar o bot e manter sua operação contínua.
+
+---

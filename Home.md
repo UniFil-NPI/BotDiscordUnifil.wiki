@@ -192,28 +192,148 @@ Duas funções são utilizadas para formatar as informações de cursos e tarefa
 
 ### Evento `on_ready`
 
+```python
+@bot.event
+async def on_ready():
+    await bot.tree.sync()  
+    send_daily_message.start()
+
+    loaded_commands = len(bot.tree.get_commands())
+
+    print(f'{loaded_commands} comandos carregados.')
+
+
 ```
+
 Este evento é disparado quando o bot está pronto e sincronizado com o Discord. Ele também inicia uma tarefa que envia mensagens diárias em um horário específico. Sua função é mais de debugging.
 
 ### Comando `/materias`
 
+```python
+@bot.tree.command(name="materias")
+async def courses_command(interaction: discord.Interaction):
+    await interaction.response.defer(ephemeral=True)
+    try:
+        manager = GoogleClassroomManager()
+        courses = manager.get_courses()
+
+        if courses is None or not courses:
+            await interaction.followup.send("Erro ao acessar a API do Google", ephemeral=True)
+            return
+
+        paginator = Paginator(items=courses, per_page=5, title="Matérias Disponíveis", formatter=format_course)
+        embed = paginator.generate_embed()
+        await interaction.followup.send(embed=embed, view=paginator, ephemeral=True)
+    except Exception as e:
+        await interaction.followup.send(f"Ocorreu um erro: {e}", ephemeral=True)
+```
 Este comando permite que os usuários listem as matérias disponíveis no Google Classroom. O bot responde com uma lista paginada de cursos.
 
 ### Comando `/tarefas`
+
+```python
+@bot.tree.command(name="tarefas")
+async def coursework_command(interaction: discord.Interaction, course_id: str):
+    await interaction.response.defer(ephemeral=True)
+    try:
+        manager = GoogleClassroomManager()
+        courses = manager.get_courses()
+        course = next((course for course in courses if course.id == course_id), None)
+
+        if course is None:
+            await interaction.followup.send("Curso não encontrado.", ephemeral=True)
+            return
+
+        coursework = manager.get_coursework(course_id)
+
+        if coursework is None or not coursework:
+            await interaction.followup.send("Ocorreu um erro ao acessar a API.", ephemeral=True)
+            return
+
+        valid_coursework = []
+        now = datetime.datetime.now(pytz.timezone("America/Sao_Paulo"))
+
+        for work in coursework:
+            due_date = work.get("dueDate")
+            due_time = work.get("dueTime")
+            if due_date and due_time:
+                due_datetime = get_due_datetime(due_date, due_time)
+                if due_datetime > now:
+                    work["due_date"] = due_datetime
+                    valid_coursework.append((course.name, work))
+
+        valid_coursework.sort(key=lambda x: x[1].get("due_date"))
+
+        paginator = Paginator(items=valid_coursework, title=f"Atividades de {course.name}", formatter=lambda work: format_coursework(work))
+        embed = paginator.generate_embed()
+        await interaction.followup.send(embed=embed, view=paginator, ephemeral=True)
+    except Exception as e:
+        await interaction.followup.send(f"Ocorreu um erro: {e}", ephemeral=True)
+```
 
 Permite que os usuários vejam as tarefas de uma matéria específica. As tarefas são filtradas para exibir apenas aquelas que ainda não venceram.
 
 ### Comando `/calendario`
 
+```python
+@bot.tree.command(name="calendario")
+async def calendar_command(interaction: discord.Interaction):
+    await interaction.response.defer(ephemeral=True)
+    try:
+        manager = GoogleClassroomManager()
+        courses = manager.get_courses()
+
+        if courses is None or not courses:
+            await interaction.followup.send("Nenhum curso encontrado ou ocorreu um erro ao acessar a API.", ephemeral=True)
+            return
+
+        all_coursework = []
+        now = datetime.datetime.now(pytz.timezone("America/Sao_Paulo"))
+
+        for course in courses:
+            coursework = manager.get_coursework(course.id)
+            if coursework:
+                for work in coursework:
+                    due_date = work.get("dueDate")
+                    due_time = work.get("dueTime")
+                    if due_date and due_time:
+                        due_datetime = get_due_datetime(due_date, due_time)
+                        if due_datetime > now:
+                            work["due_date"] = due_datetime
+                            all_coursework.append((course.name, work))
+
+        all_coursework.sort(key=lambda x: x[1].get("due_date"))
+
+        paginator = Paginator(items=all_coursework, per_page=10, title="Calendário de Atividades", formatter=format_coursework)
+        embed = paginator.generate_embed()
+        await interaction.followup.send(embed=embed, view=paginator, ephemeral=True)
+    except Exception as e:
+        await interaction.followup.send(f"Ocorreu um erro: {e}", ephemeral=True)
+```
 Este comando lista todas as tarefas futuras de todas as matérias, ordenadas pela data de entrega, permitindo ao usuário visualizar seu calendário de atividades.
 
 ### Comando `/notificar`
+
+```python
+@bot.tree.command(name="notificar")
+async def notify_command(interaction: discord.Interaction):
+    user_id = interaction.user.id
+    current_preference = get_notification_preference(user_id)
+    
+    new_preference = not current_preference
+    set_notification_preference(user_id, new_preference)
+    
+    if new_preference:
+        await interaction.response.send_message("A notificação foi ativada", ephemeral=True)
+    else:
+        await interaction.response.send_message("A notificação foi desativada", ephemeral=True)
+```
 
 Este comando alterna as preferências de notificação do usuário. Quando ativado, o bot enviará notificações automáticas sobre tarefas pendentes.
 
 ---
 
-## Tarefas Repetitivas
+## Tarefas Repetidas
 
 ### Envio de Mensagens Diárias
 
@@ -223,6 +343,9 @@ O bot possui uma tarefa que envia uma mensagem diariamente em um horário espec�
 
 ## Função `main`
 
+```python
 A função `main` é o ponto de entrada do script, responsável por iniciar o bot e manter sua operação contínua.
+
+
 
 ---

@@ -1,33 +1,25 @@
-* [Documentação Geral](./Documentação-Geral)
-  * Estrutura do Código
-  * Iniciação da API do Google Classroom
-    * Importações
-    * Classe Google Classroom
-    * Classe GoogleClassroomService
-    * Classe Course
-    * Classe GoogleClassroomManager
 * [Documentação da API do Classroom](./Documentação-da-API-do-Classroom)
 * [Documentação do Código - Bot do Discord para Google Classroom](./Documentação-do-Código-Bot-do-Discord)
-  * Estrutura do Código
-  * Importações
-    * Módulos Externos
-    * Módulos Internos
-  * Configuração Inicial
-    * Carregamento das Variáveis de Ambiente
-    * Configuração de Intents do Discord
-    * Inicialização do Bot
-  * Gerenciamento de Notificações
-    * Funções de Manipulação de Preferências
-    * Definição de Data e Hora de Entrega
-  * Classe Paginator
-  * Formatação de Dados
-    * Formatação de Cursos e Tarefas
-  * Eventos e Comandos do Bot
-    * Evento `on_ready`
-    * Comando `/materias`
-    * Comando `/tarefas`
-    * Comando `/calendario`
-    * Comando `/notificar`
-  * Tarefas Repetidas
-    * Envio de Mensagens Diárias
-  * Função `main`
+  * [Estrutura do Código](./Documentação-do-Código-Bot-do-Discord#estrutura-do-código)
+  * [Importações](./Documentação-do-Código-Bot-do-Discord#importações)
+    * [Módulos Externos](./Documentação-do-Código-Bot-do-Discord#módulos-externos)
+    * [Módulos Internos](./Documentação-do-Código-Bot-do-Discord#módulos-internos)
+  * [Configuração Inicial](./Documentação-do-Código-Bot-do-Discord#configuração-inicial)
+    * [Carregamento das Variáveis de Ambiente](./Documentação-do-Código-Bot-do-Discord#carregamento-das-variáveis-de-ambiente)
+    * [Configuração de Intents do Discord](./Documentação-do-Código-Bot-do-Discord#configuração-de-intents-do-discord)
+    * [Inicialização do Bot](./Documentação-do-Código-Bot-do-Discord#inicialização-do-bot)
+  * [Gerenciamento de Notificações](./Documentação-do-Código-Bot-do-Discord#gerenciamento-de-notificações)
+    * [Funções de Manipulação de Preferências](./Documentação-do-Código-Bot-do-Discord#funções-de-manipulação-de-preferências)
+    * [Definição de Data e Hora de Entrega](./Documentação-do-Código-Bot-do-Discord#definição-de-data-e-hora-de-entrega)
+  * [Classe Paginator](./Documentação-do-Código-Bot-do-Discord#classe-paginator)
+  * [Formatação de Dados](./Documentação-do-Código-Bot-do-Discord#formatação-de-dados)
+    * [Formatação de Cursos e Tarefas](./Documentação-do-Código-Bot-do-Discord#formatação-de-cursos-e-tarefas)
+  * [Eventos e Comandos do Bot](./Documentação-do-Código-Bot-do-Discord#eventos-e-comandos-do-bot)
+    * [Evento `on_ready`](./Documentação-do-Código-Bot-do-Discord#evento-on_ready)
+    * [Comando `/materias`](./Documentação-do-Código-Bot-do-Discord#comando-materias)
+    * [Comando `/tarefas`](./Documentação-do-Código-Bot-do-Discord#comando-tarefas)
+    * [Comando `/calendario`](./Documentação-do-Código-Bot-do-Discord#comando-calendario)
+    * [Comando `/notificar`](./Documentação-do-Código-Bot-do-Discord#comando-notificar)
+  * [Tarefas Repetidas](./Documentação-do-Código-Bot-do-Discord#tarefas-repetidas)
+    * [Envio de Mensagens Diárias](./Documentação-do-Código-Bot-do-Discord#envio-de-mensagens-diárias)
+  * [Função `main`](./Documentação-do-Código-Bot-do-Discord#função-main)

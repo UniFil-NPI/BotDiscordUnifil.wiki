@@ -1,4 +1,12 @@
 * [Documentação da API do Classroom](./Documentação-da-API-do-Classroom)
+  * [Estrutura do Código](./Documentação-da-API-do-Classroom#estrutura-do-código)
+  * [Iniciação da API do Google Classroom](./Documentação-da-API-do-Classroom#iniciação-da-api-do-google-classroom)
+    * [Importações](./Documentação-da-API-do-Classroom#importações)
+    * [Classe Google Classroom](./Documentação-da-API-do-Classroom#classe-google-classroom)
+    * [Classe GoogleClassroomService](./Documentação-da-API-do-Classroom#classe-googleclassroomservice)
+    * [Classe Course](./Documentação-da-API-do-Classroom#classe-course)
+    * [Classe GoogleClassroomManager](./Documentação-da-API-do-Classroom#classe-googleclassroommanager)
+
 * [Documentação do Código - Bot do Discord para Google Classroom](./Documentação-do-Código-Bot-do-Discord)
   * [Estrutura do Código](./Documentação-do-Código-Bot-do-Discord#estrutura-do-código)
   * [Importações](./Documentação-do-Código-Bot-do-Discord#importações)

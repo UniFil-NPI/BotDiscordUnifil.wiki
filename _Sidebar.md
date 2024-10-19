@@ -31,4 +31,4 @@
   * [Tarefas Repetidas](./Documentação-do-Código-Bot-do-Discord#tarefas-repetidas)
     * [Envio de Mensagens Diárias](./Documentação-do-Código-Bot-do-Discord#envio-de-mensagens-diárias)
   * [Função `main`](./Documentação-do-Código-Bot-do-Discord#função-main)
-  * [Documentação do Redis](./Documentação-do-banco)
+  * [Documentação do Redis](./Documentação-do-Banco)
